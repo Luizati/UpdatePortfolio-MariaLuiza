@@ -1,0 +1,85 @@
+{% extends "core/base.html" %}
+
+{% block title %} Contato - Meu Portfólio{% endblock %}
+
+{% block header_title %}Entre em contato{% endblock %}
+
+{% block extra_css %}
+.contato-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-left: 4px solid #2ecc71;
+}
+.contato-card h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+.contato-card p {
+    color: #555;
+    margin-bottom: 10px;
+}
+.contato-card a {
+    color: #3498db;
+    text-decoration: none;
+}
+.contato-card a:hover {
+    text-decoration: underline;
+}
+.form-contato {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.form-contato input,
+.form-contato textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.form-contato button {
+    background-color: #2ecc71;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.form-contato button:hover {
+    background-color: #27ae60;
+}
+{% endblock %}
+
+{% block content %}
+
+    <h3>Informações de Contato</h3>
+    <p>Email: maria.luizaf@ufrpe.br</p>
+    <p>Telefone: (87) 99604-6352</p>
+    <p>
+        GitHub: <a href="#">github.com/luizati</a><br>
+        LinkedIn: <a href="#">linkedin.com/in/maria-luiza-ferraz-18275a298</a>
+    </p>
+</div>
+
+<div class="form-contato">
+    <h3>Envie uma mensagem
+
+    </h3>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="text" name="nome" placeholder="Seu nome" required>
+        <input type="email" name="email" placeholder="Seu email" required>
+        <textarea name="mensagem" rows="5" placeholder="Sua mensagem" required></textarea>
+
+        <button type="submit">Enviar</button>
+    </form>
+</div>
+
+{% endblock %}
