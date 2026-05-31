@@ -1,4 +1,3 @@
-
 {% extends "core/base.html" %}
 {% load static %}
 
@@ -16,14 +15,14 @@
     height: 180px;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid #2c3e50;
+    border: 4px solid #a569bd;
     margin-bottom: 15px;
 }
 .perfil h2 {
     margin-bottom: 5px;
 }
 .perfil p {
-    color: #666;
+    color: #e8daef;
 }
 .secao {
     background: white;
@@ -53,14 +52,14 @@
 
 {% block content %}
 <div class="perfil">
-    <img src="{% static 'images/foto.jpeg' %}" alt="Foto do Aluno">
-    <h2>Maria Luiza Ferraz Pedrosa</h2>
+    <img src="{% static 'images/foto.jpeg' %}" alt="Foto do Aluno" id="foto-perfil">
+    <h2 id="perfil-nome">Maria Luiza Ferraz Pedrosa</h2>
     <p>Estudante de Sistemas de Informação - UAST/UFRPE</p>
 </div>
 
-<div class="secao">
+<div class="secao" id="secao-sobre">
     <h3>Sobre Mim</h3>
-    <p>
+    <p id="perfil-descricao">
         Olá! Sou estudante de Sistemas de Informação na UAST/UFRPE.
         Tenho interesse em desenvolvimento web, ciência de dados e
         inteligência artificial. Busco sempre aprender novas tecnologias
@@ -68,23 +67,324 @@
     </p>
 </div>
 
-<div class="secao">
+<div class="secao" id="secao-dados">
     <h3>Dados Pessoais</h3>
-    <ul>
-        <li><strong>Nome:</strong> Maria Luiza Ferraz Pedrosa</li>
-        <li><strong>Curso:</strong> Bacharelado em Sistemas de Informação</li>
-        <li><strong>Período:</strong> 4º</li>
-        <li><strong>E-mail:</strong> maria.luizaf@ufrpe.br</li>
-        <li><strong>GitHub:</strong> github.com/luizati</li>
-        <li><strong>LinkedIn:</strong> linkedin.com/in/maria-luiza-ferraz-18275a298/</li>
+    <ul id="lista-dados">
+        <li><strong>Nome:</strong> <span id="dado-nome">Maria Luiza Ferraz Pedrosa</span></li>
+        <li><strong>Curso:</strong> <span id="dado-curso">Bacharelado em Sistemas de Informação</span></li>
+        <li><strong>Período:</strong> <span id="dado-periodo">4º</span></li>
+        <li><strong>E-mail:</strong> <span id="dado-email">maria.luizaf@ufrpe.br</span></li>
+        <li><strong>GitHub:</strong> <span id="dado-git">github.com/luizati</span></li>
+        <li><strong>LinkedIn:</strong> <span id="dado-linked">linkedin.com/in/maria-luiza-ferraz-18275a298/</span></li>
     </ul>
 </div>
 
 <div class="secao">
     <h3>Cursos e Certificados</h3>
     <ul>
-        <li>Java COMPLETO Programação Orientada a Objetos + Projetos - Udemy(2025)</li>
-
+        <li>Java COMPLETO Programação Orientada a Objetos + Projetos - Udemy (2025)</li>
     </ul>
 </div>
+
+<!-- Botão Editar Perfil -->
+<div style="text-align: center; margin: 30px 0;">
+    <button id="btn-editar" style="
+        background-color: #a569bd;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1.1em;
+        border-radius: 5px;
+        cursor: pointer;
+    ">Editar Perfil</button>
+</div>
+
+<!-- Modal de Login -->
+<div id="modal-login" style="
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+">
+    <div style="
+        background: white;
+        max-width: 400px;
+        margin: 100px auto;
+        padding: 30px;
+        border-radius: 8px;
+    ">
+        <h3 style="margin-bottom: 20px; color: #2c3e50;">Login para Editar</h3>
+        <div style="margin-bottom: 15px;">
+            <label>Username:</label><br>
+            <input type="text" id="login-username" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label>Password:</label><br>
+            <input type="password" id="login-password" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+        <p id="login-erro" style="color: red; display: none;"></p>
+        <p id="login-loading" style="color: #666; display: none;">Entrando...</p>
+        <button id="btn-login" style="
+            background-color: #e8daef;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        ">Entrar</button>
+        <button id="btn-cancelar-login" style="
+            background-color: #e8daef;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        ">Cancelar</button>
+    </div>
+</div>
+
+<!-- Modal de Edição do Perfil -->
+<div id="modal-editar" style="
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    overflow-y: auto;
+">
+    <div style="
+        background: white;
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: 8px;
+    ">
+        <h3 style="margin-bottom: 20px; color: #2c3e50;">Editar Perfil</h3>
+
+        <div style="margin-bottom: 12px;">
+            <label>Nome:</label><br>
+            <input type="text" id="edit-nome" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label>Descrição:</label><br>
+            <textarea id="edit-descricao" rows="3" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;"></textarea>
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label>Curso:</label><br>
+            <input type="text" id="edit-curso" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label>Período:</label><br>
+            <input type="text" id="edit-periodo" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label>E-mail:</label><br>
+            <input type="email" id="edit-email" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label>GitHub:</label><br>
+            <input type="url" id="edit-git" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label>LinkedIn:</label><br>
+            <input type="url" id="edit-linked" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 12px;">
+            <label>URL da Imagem:</label><br>
+            <input type="url" id="edit-url_imagem" style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+
+        <p id="edit-sucesso" style="color: green; display: none;">Perfil atualizado com sucesso!</p>
+        <p id="edit-erro" style="color: red; display: none;"></p>
+        <p id="edit-loading" style="color: #666; display: none;">Salvando...</p>
+
+        <button id="btn-salvar" style="
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        ">Salvar</button>
+        <button id="btn-cancelar-editar" style="
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        ">Cancelar</button>
+    </div>
+</div>
+
+<!-- Script fora dos modais, ao final do block content -->
+<script>
+const btnEditar = document.getElementById('btn-editar');
+const modalLogin = document.getElementById('modal-login');
+const modalEditar = document.getElementById('modal-editar');
+const btnLogin = document.getElementById('btn-login');
+const btnCancelarLogin = document.getElementById('btn-cancelar-login');
+const btnSalvar = document.getElementById('btn-salvar');
+const btnCancelarEditar = document.getElementById('btn-cancelar-editar');
+const loginErro = document.getElementById('login-erro');
+const loginLoading = document.getElementById('login-loading');
+const editSucesso = document.getElementById('edit-sucesso');
+const editErro = document.getElementById('edit-erro');
+const editLoading = document.getElementById('edit-loading');
+
+const API_BASE = 'http://127.0.0.1:8000';
+
+btnEditar.addEventListener('click', function () {
+    const token = localStorage.getItem('access_token');
+    if (token) {
+        carregarPerfil(token);
+    } else {
+        modalLogin.style.display = 'block';
+    }
+});
+
+btnLogin.addEventListener('click', function () {
+    const username = document.getElementById('login-username').value;
+    const password = document.getElementById('login-password').value;
+    loginErro.style.display = 'none';
+    loginLoading.style.display = 'block';
+    btnLogin.disabled = true;
+
+    fetch(API_BASE + '/api/token/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+    })
+    .then(r => { if (!r.ok) throw new Error('Username ou senha incorretos'); return r.json(); })
+    .then(data => {
+        localStorage.setItem('access_token', data.access);
+        localStorage.setItem('refresh_token', data.refresh);
+        loginLoading.style.display = 'none';
+        btnLogin.disabled = false;
+        modalLogin.style.display = 'none';
+        document.getElementById('login-username').value = '';
+        document.getElementById('login-password').value = '';
+        carregarPerfil(data.access);
+    })
+    .catch(erro => {
+        loginLoading.style.display = 'none';
+        btnLogin.disabled = false;
+        loginErro.textContent = erro.message;
+        loginErro.style.display = 'block';
+    });
+});
+
+function renovarToken() {
+    const refreshToken = localStorage.getItem('refresh_token');
+    if (!refreshToken) {
+        localStorage.removeItem('access_token');
+        modalLogin.style.display = 'block';
+        return Promise.reject('Sem refresh token');
+    }
+    return fetch(API_BASE + '/api/token/refresh/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh: refreshToken }),
+    })
+    .then(r => { if (!r.ok) throw new Error('Refresh inválido'); return r.json(); })
+    .then(data => { localStorage.setItem('access_token', data.access); return data.access; })
+    .catch(() => {
+        localStorage.removeItem('access_token');
+        localStorage.removeItem('refresh_token');
+        modalLogin.style.display = 'block';
+        return Promise.reject('Sessão expirada. Faça login novamente.');
+    });
+}
+
+function carregarPerfil(token) {
+    fetch(API_BASE + '/api/perfil/', {
+        method: 'GET',
+        headers: { 'Authorization': 'Bearer ' + token },
+    })
+    .then(r => r.status === 401 ? renovarToken().then(t => fetch(API_BASE + '/api/perfil/', { headers: { 'Authorization': 'Bearer ' + t } })) : r)
+    .then(r => { if (!r.ok) throw new Error('Erro ao carregar perfil'); return r.json(); })
+    .then(perfil => {
+        document.getElementById('edit-nome').value = perfil.nome || '';
+        document.getElementById('edit-descricao').value = perfil.descricao || '';
+        document.getElementById('edit-curso').value = perfil.curso || '';
+        document.getElementById('edit-periodo').value = perfil.periodo || '';
+        document.getElementById('edit-email').value = perfil.email || '';
+        document.getElementById('edit-git').value = perfil.git || '';
+        document.getElementById('edit-linked').value = perfil.linked || '';
+        document.getElementById('edit-url_imagem').value = perfil.url_imagem || '';
+        editSucesso.style.display = 'none';
+        editErro.style.display = 'none';
+        modalEditar.style.display = 'block';
+    })
+    .catch(erro => console.error(erro));
+}
+
+btnSalvar.addEventListener('click', function () {
+    const token = localStorage.getItem('access_token');
+    const dados = {
+        nome: document.getElementById('edit-nome').value,
+        descricao: document.getElementById('edit-descricao').value,
+        curso: document.getElementById('edit-curso').value,
+        periodo: document.getElementById('edit-periodo').value,
+        email: document.getElementById('edit-email').value,
+        git: document.getElementById('edit-git').value,
+        linked: document.getElementById('edit-linked').value,
+        url_imagem: document.getElementById('edit-url_imagem').value,
+    };
+    editErro.style.display = 'none';
+    editSucesso.style.display = 'none';
+    editLoading.style.display = 'block';
+    btnSalvar.disabled = true;
+
+    const opcoes = (t) => ({
+        method: 'PUT',
+        headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados),
+    });
+
+    fetch(API_BASE + '/api/perfil/', opcoes(token))
+    .then(r => r.status === 401 ? renovarToken().then(t => fetch(API_BASE + '/api/perfil/', opcoes(t))) : r)
+    .then(r => { if (!r.ok) return r.json().then(e => { throw new Error(JSON.stringify(e)); }); return r.json(); })
+    .then(perfil => {
+        editLoading.style.display = 'none';
+        btnSalvar.disabled = false;
+        editSucesso.style.display = 'block';
+        atualizarPagina(perfil);
+    })
+    .catch(erro => {
+        editLoading.style.display = 'none';
+        btnSalvar.disabled = false;
+        editErro.textContent = 'Erro ao salvar: ' + erro.message;
+        editErro.style.display = 'block';
+    });
+});
+
+function atualizarPagina(perfil) {
+    document.getElementById('perfil-nome').textContent = perfil.nome || '';
+    document.getElementById('perfil-descricao').textContent = perfil.descricao || '';
+    document.getElementById('dado-nome').textContent = perfil.nome || '';
+    document.getElementById('dado-curso').textContent = perfil.curso || '';
+    document.getElementById('dado-periodo').textContent = perfil.periodo || '';
+    document.getElementById('dado-email').textContent = perfil.email || '';
+    document.getElementById('dado-git').textContent = perfil.git || '';
+    document.getElementById('dado-linked').textContent = perfil.linked || '';
+    const foto = document.getElementById('foto-perfil');
+    if (foto && perfil.url_imagem) foto.src = perfil.url_imagem;
+}
+
+btnCancelarLogin.addEventListener('click', function () {
+    modalLogin.style.display = 'none';
+    loginErro.style.display = 'none';
+});
+
+btnCancelarEditar.addEventListener('click', function () {
+    modalEditar.style.display = 'none';
+});
+</script>
+
 {% endblock %}
