@@ -162,26 +162,47 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8001/api/notificacoes/criar/" `
 
 ---
 
-## Estrutura dos projetos
+## Estrutura do Projeto
 
+### Microserviço de Notificações
 
-# Microserviço
+```text
 notificacao-ms/
-├── notificacao_ms/        ← configurações Django
-├── notificacoes/          ← app principal
-│   ├── models.py          ← Empresa, Target, Notification
-│   ├── views.py           ← endpoints da API
-│   ├── serializers.py
-│   ├── authentication.py  ← validação X-Api-Key e X-User-Id
-│   └── urls.py
-└── requirements.txt
+├── notificacao_ms/        # Configurações do projeto Django
+├── notificacoes/          # Aplicação principal
+│   ├── models.py          # Modelos: Empresa, Target e Notification
+│   ├── views.py           # Endpoints da API REST
+│   ├── serializers.py     # Serialização dos dados
+│   ├── authentication.py  # Validação dos headers X-Api-Key e X-User-Id
+│   └── urls.py            # Rotas da aplicação
+└── requirements.txt       # Dependências do projeto
 
-# Portfolio
-Portfolio_Alessandra-Oliveira/
-├── portfolio_pessoal/     ← configurações Django
-├── core/
-│   ├── context_processors.py  ← passa configs do MS para templates
+## Estrutura do Projeto
+
+```text
+Portfolio-MariaLuiza/
+├── manage.py
+├── meu_projeto_web/             # Configurações do projeto Django
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+├── core/                        # Aplicação base do sistema
+│   ├── models.py
+│   ├── context_processors.py    # Disponibiliza configurações do microserviço para os templates
+│   ├── serializers.py
 │   └── templates/core/
-│       └── base.html          ← sino de notificações + JavaScript
-├── portfolio/             ← app do portfolio
-└── requirements.txt
+│       └── base.html            # Layout base com sino de notificações e scripts JavaScript
+├── portfolio/                   # Aplicação do portfólio pessoal
+│   ├── models.py
+│   ├── views.py
+│   ├── static/images/
+│   └── templates/portfolio/
+│       ├── home.html
+│       ├── projetos.html
+│       └── contatos.html
+└── tarefas/                     # Aplicação de gerenciamento de tarefas
+    ├── models.py
+    ├── serializers.py
+    └── migrations/
+```
